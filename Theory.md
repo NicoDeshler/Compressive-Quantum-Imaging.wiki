@@ -1,4 +1,4 @@
-# Theory
+# Defining a Density Operator for Incoherent Scenes
 
 We describe the quantum mechanical state of a normalized intensity distribution $f(\mathbf{R})$ at the object plane with coordinates $\mathbf{R} = [X,Y]$ as a single-photon density operator (mixed state),
 
