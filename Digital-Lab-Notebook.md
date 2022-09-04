@@ -2,6 +2,10 @@
 
 Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the overleaf paper. This is in part for keeping track of the avenues I have explored and for motivating some of the more pedantic design choices in the algorithm.
 
+### Week 9-28-2022
+
+
+
 ### Week 9-4-2022
 I Spoke to Kwan Kit Lee this week about posterior moment estimation. For simplicity, the algorithm currently employs [importance sampling](https://towardsdatascience.com/importance-sampling-introduction-e76b2c32e744) to estimate the mean and covariance of the posterior distribution after photons are collected. These two features are necessary for computing the optimal joint-parameter measurement operator $\hat{B}_{\gamma}$ in the subsequent adaptive measurement.
 
