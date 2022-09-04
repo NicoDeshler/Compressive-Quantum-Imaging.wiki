@@ -29,3 +29,5 @@ where,
 - $\mathbf{V}$ is the polytope vertex matrix that enforces the non-negativity constraint
 - $\mathbf{x} \in \mathcal{S}^{N}$
 
+# Bayesian Parameter Estimation
+
