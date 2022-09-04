@@ -22,7 +22,8 @@ $$\text{Multinom}(\lbrace n_{i} \rbrace ; \lbrace p_{i} \rbrace ) = \frac{(\sum_
 
 
 - Describe how dynamic range of float might be surpassed by this distribution for large $n$ and small $p_i$
-- Describe Kwan's solution of rescaling the log-posterior to reside within the dynamic range of the double-precision floating-point double.
+
+After speaking with Kwan, he explained a method of artificially shifting the range of the posteriors into the dynamic range of the double-precision float by adding a constant to the log-posterior. In this shifted version, we can compute the mean and covariance of the posterior from samples more effectively.
 
 
 $$ ln(p(\mathbf{\theta}|\mathbf{l})) = ln(p(\mathbf{l}|\mathbf{\theta})) + ln(p_0(\mathbf{\theta})) + \text{const.}$$
@@ -36,5 +37,7 @@ $$ln(\mathbf{P}) \leftarrow  ln(\mathbf{P}) + c$$
 
 where, $$c \approx u_2 - max(ln(\mathbf{P}))$$
 
+
+We can use this to our advantage by when using importance sampling by...
 
 
