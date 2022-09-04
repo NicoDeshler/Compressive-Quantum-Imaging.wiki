@@ -20,3 +20,6 @@ To ground this in a physical example, suppose I have $n$ balls that I wish to th
 
 $$\text{Multinom}(\lbrace n_{i} \rbrace ; \lbrace p_{i} \rbrace ) = \frac{(\sum_{i=1} n_i)!}{n_1 ! \cdots n_m !} p^{n_1} \cdots p^{n_m}$$
 
+
+- Describe how dynamic range of float might be surpassed by this distribution for large $n$ and small $p_i$
+- Describe Kwan's solution of rescaling the log-posterior to reside within the dynamic range of the double-precision floating-point double.
