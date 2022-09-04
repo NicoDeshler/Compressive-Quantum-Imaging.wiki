@@ -7,8 +7,16 @@ I Spoke to Kwan Kit Lee this week about posterior moment estimation. For simplic
 
 I am currently running into the issue that the multinomial likelihood probability is too small for Matlab to numerically treat as a non-zero value. In other words, the probabilities for many of the samples begin to go below the dynamic range of a double-precision float. Because of this, I thought that perhaps it would be more valuable to work directly with the log-posterior. This transformation increases the dynamic range that we can handle for the posterior at the expense of reducing the precision of the probabilities.
 
-The multinomial distribution can be interpreted as the coefficients to a polynomial expansion of the form $(p_1 + p_2 + \ldots + p_m)^n$ where $\sum_{i=1}^m p_i = 1$. To ground this in a physical example, suppose I have $n$ balls that I wish to throw into $m$ buckets. Suppose the buckets have different diameters so that the probability that I throw a single ball into the $i^{th}$ bucket is $p_i$. At the end of my $n$ throws, I have $x_1$ balls in bucket 1, $x_2$ balls in bucket 2, and so forth. The probability of the configuration I've ended up with is given by the term in the polynomial expansion with $p_{1}^{x_1} \cdots p_{m}^{x_m}$
+The multinomial distribution is related to the terms in a polynomial expansion of the form 
+
+$$(p_1 + p_2 + \ldots + p_m)^n$$
+
+where 
+
+$$\sum_{i=1}^{m} p_i = 1$$
+
+To ground this in a physical example, suppose I have $n$ balls that I wish to throw into $m$ buckets. Suppose the buckets have different diameters so that the probability that I throw a single ball into the $i^{th}$ bucket is $p_i$. At the end of my $n$ throws, I have $n_1$ balls in bucket 1, $n_2$ balls in bucket 2, and so forth so that $n_1 + \cdots + n_m = n$. The probability of the configuration I've ended up with is given by the term in the polynomial expansion with $p_{1}^{n_1} \cdots p_{m}^{n_m}$. Therefore, the PMF of the multinomial distribution is given by
 
 
-$$ $$
+$$\text{Multinom}(\lbrace n_{i} \rbrace ; \lbrace p_{i} \rbrace ) = \frac{(\sum_{i=1} n_i)!}{n_1 ! \cdots n_m !} p^{n_1} \cdots p^{n_m}$$
 
