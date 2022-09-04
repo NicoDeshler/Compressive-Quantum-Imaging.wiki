@@ -10,4 +10,4 @@ diffraction limit](https://www.spiedigitallibrary.org/conference-proceedings-of-
 - [Helstrom - Cramer-Rao Inequalities of Operator-Valued Measures in Quantum Mechancis] is the paper that kicked off quantum parameter estimation as a whole under the Fisherian framework.
 
 # Resources on Compressive Sensing
-[Brunton - Sparsity and Compression](https://www.youtube.com/watch?v=Dt2WYkqZfbs&list=PLMrJAkhIeNNRHP5UA-gIimsXLQyHXxRty) is a fantastic YouTube playlist that goes over the theory of compressive sensing and implementations that show how this theory is leveraged to recover target signals from measurements.
+- [Brunton - Sparsity and Compression](https://www.youtube.com/watch?v=Dt2WYkqZfbs&list=PLMrJAkhIeNNRHP5UA-gIimsXLQyHXxRty) is a fantastic YouTube playlist that goes over the theory of compressive sensing and implementations that show how this theory is leveraged to recover target signals from measurements.
