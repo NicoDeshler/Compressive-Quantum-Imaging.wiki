@@ -21,7 +21,13 @@ To ground this in a physical example, suppose I have $n$ balls that I wish to th
 $$\text{Multinom}(\lbrace n_{i} \rbrace ; \lbrace p_{i} \rbrace ) = \frac{(\sum_{i=1} n_i)!}{n_1 ! \cdots n_m !} p^{n_1} \cdots p^{n_m}$$
 
 
+```diff
++ TODO
 - Describe how dynamic range of float might be surpassed by this distribution for large $n$ and small $p_i$
+```
+
+
+
 
 After speaking with Kwan, he explained a method of artificially shifting the range of the posteriors into the dynamic range of the double-precision float by adding a constant to the log-posterior. In this shifted version, we can compute the mean and covariance of the posterior from samples more effectively.
 
