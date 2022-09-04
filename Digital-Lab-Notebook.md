@@ -44,9 +44,9 @@ Let the vector of posterior probabilities computed for a collection of sample of
 
  We can rescale the log-posteriors $ln(\mathbf{p})$ to fall more within the range $[ln(u_1), ln(u_2)]$ by adding a constant $c$. This amounts to multiplying the posteriors by $e^c$.
 
-$$ln(\mathbf{P}) \leftarrow  ln(\mathbf{P}) + c$$
+$$ln(\mathbf{p}) \leftarrow  ln(\mathbf{p}) + c$$
 
-where, $$c \approx u_2 - max(ln(\mathbf{P}))$$
+where, $$c \approx u_2 - max(ln(\mathbf{p}))$$
 
 
 We can use this to our advantage by when using importance sampling by...
