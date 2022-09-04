@@ -1,1 +1,14 @@
-# Week 9-4-2022
+# The Digital Lab Notebook
+
+Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the overleaf paper. This is in part for keeping track of the avenues I have explored and for motivating some of the more pedantic design choices in the algorithm.
+
+### Week 9-4-2022
+I Spoke to Kwan Kit Lee this week about posterior moment estimation. For simplicity, the algorithm currently employs [importance sampling](https://towardsdatascience.com/importance-sampling-introduction-e76b2c32e744) to estimate the mean and covariance of the posterior distribution after photons are collected. These two features are necessary for computing the optimal joint-parameter measurement operator $\hat{B}_{\gamma}$ in the subsequent adaptive measurement.
+
+I am currently running into the issue that the multinomial likelihood probability is too small for Matlab to numerically treat as a non-zero value. In other words, the probabilities for many of the samples begin to go below the dynamic range of a double-precision float. Because of this, I thought that perhaps it would be more valuable to work directly with the log-posterior. This transformation increases the dynamic range that we can handle for the posterior at the expense of reducing the precision of the probabilities.
+
+The multinomial distribution can be interpreted as the coefficients to a polynomial expansion of the form $(p_1 + p_2 + \ldots + p_m)^n$ where $\sum_{i=1}^m p_i = 1$. To ground this in a physical example, suppose I have $n$ balls that I wish to throw into $m$ buckets. Suppose the buckets have different diameters so that the probability that I throw a single ball into the $i^{th}$ bucket is $p_i$. At the end of my $n$ throws, I have $x_1$ balls in bucket 1, $x_2$ balls in bucket 2, and so forth. The probability of the configuration I've ended up with is given by the term in the polynomial expansion with $p_{1}^{x_1} \cdots p_{m}^{x_m}$
+
+
+$$ $$
+
