@@ -1,6 +1,6 @@
 # The Digital Lab Notebook
 
-Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the pre-print. This is in part for keeping track of the avenues I have explored and for motivating some of the more pedantic design choices in the algorithm.
+Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the pre-print. This is in part for keeping track of the avenues I have explored and for motivating some of the more subtle design choices in the algorithm.
 
 ### Week 9-28-2022
 
