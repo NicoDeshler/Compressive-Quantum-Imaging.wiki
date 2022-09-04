@@ -23,3 +23,16 @@ $$\text{Multinom}(\lbrace n_{i} \rbrace ; \lbrace p_{i} \rbrace ) = \frac{(\sum_
 
 - Describe how dynamic range of float might be surpassed by this distribution for large $n$ and small $p_i$
 - Describe Kwan's solution of rescaling the log-posterior to reside within the dynamic range of the double-precision floating-point double.
+
+
+$$ ln(p(\mathbf{\theta}|\mathbf{l})) = ln(p(\mathbf{l}|\mathbf{\theta})) + ln(p_0(\mathbf{\theta})) + \text{const.}$$
+
+Smallest and largest numbers that matlab can represent are `realmin` and `realmax` which we will denote as $u_1$ and $u_2$ respectively. 
+Let the vector of posterior probabilities computed for a collection of sample of the parameters be  $\mathbf{P}$. We can rescale the log-posteriors $ln(\mathbf{P})$ to fall more within the range $[ln(u_1), ln(u_2)]$ by adding a constant $c$. This amounts to multiplying the posteriors by $e^c$.
+
+$$ln(\mathbf{P}) \leftarrow  ln(\mathbf{P}) + c$$
+
+where, $$c \approx u_2 - max(ln(\mathbf{P}))$$
+
+
+
