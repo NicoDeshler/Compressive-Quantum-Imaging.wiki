@@ -4,6 +4,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 ### Week 9-28-2022
 
+[Hamiltonian Monte-Carlo](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo) is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. 
 
 
 ### Week 9-4-2022
