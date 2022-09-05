@@ -20,13 +20,13 @@ $$H(\mathbf{x},\mathbf{p}) = U(\mathbf{x}) + \frac{1}{2}\mathbf{p}^{T} M^{-1} \m
 
 where $U(\mathbf{x})$ is the potential energy. We relate the potential energy to the target distribution by $U(\mathbf{x}) = - ln(f(\mathbf{x}))$. Why does it make sense to define it in this way? Recall that in thermodynamics, the boltzmann factor for an energy-eigenstate $E_n$ is given by $\exp(-\frac{E_n}{\tau})$ where $\tau = k_{B}T$ in most textbooks. So if we define the log of $ln(f(\mathbf{x}))$ to be the energy, we are implicitly stating that $f(\mathbf{x})$ is a partition function.
 
-The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$ to generate the next proposal chain state. We do this via the leap-frog method (basically a form of Newton's method). The position and momentum vectors after a time $\Delta t$ are updated as follows
+The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$ to generate the next proposal chain state. We do this via the leap-frog method (basically a form of forward-Euler for coupled differential equations that includes an intermediate step). The position and momentum vectors after a time $\Delta t$ are updated as follows
 
-$$ {\mathbf{p_{n}}} (t + \frac{\Delta t}{2}) = \mathbf{p}_{n} (t) - \frac{\Delta t}{2} \nabla U( \mathbf{x} )|_{\mathbf{x} =\mathbf{x}_n(t)}$$
+$$ \mathbf{p}_n (t + \frac{\Delta t}{2}) = \mathbf{p}_n (t)  - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x} = \mathbf{x}_n (t)}$$
 
-$$ \mathbf{x}_{n} (t + \Delta t) = \mathbf{x}_n(t) - \Delta t M^{-1} \mathbf{p}_n(t+\frac{\Delta t}{2})$$
+$$ \mathbf{x}_n (t + \Delta t) = \mathbf{x}_n (t) - \Delta t M^{-1} \mathbf{p}_n (t+\frac{\Delta t}{2})$$
 
-$$ \mathbf{p}_n(t+ \Delta t$$
+$$ \mathbf{p}_n (t + \Delta t) =  \mathbf{p}_n (t + \frac{\Delta t}{2}) - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x}_n = \mathbf{x}_n (t+\Delta t)}$$
 
 
 ### Week 9-4-2022
