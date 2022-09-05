@@ -4,7 +4,16 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 ### Week 9-28-2022
 
-[Hamiltonian Monte-Carlo](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo) is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. 
+[Hamiltonian Monte-Carlo](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo) is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
+
+Suppose we have a target distribution $f(\mathbf{x})$ (does not have to be normalized) that we wish to sample from, and a chain of random vectors $\mathbf{X}_0,\mathbf{X}_1,\mathbf{X}_2,\ldots$ is required.
+
+The canonical position and momentum in Hamilton's equations are related by
+
+$$ \frac{dx_i}{dt} = \frac{\partial H}{\partial p_i}$$ 
+
+$$\frac{dp_i}{dt} = - \frac{\partial H}{\partial x_i} $$
+
 
 
 ### Week 9-4-2022
