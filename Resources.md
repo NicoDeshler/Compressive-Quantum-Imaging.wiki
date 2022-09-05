@@ -12,5 +12,6 @@ diffraction limit](https://www.spiedigitallibrary.org/conference-proceedings-of-
 # Resources on Compressive Sensing
 - [Ji and Carin - Bayesian Compressive Sensing](https://ieeexplore.ieee.org/document/4524050) provides an ideal derivation of the adaptive bayesian sensing scheme with sparsity priors. The authors explore a special case involving conjugate likelihoods and priors.
 - [Brunton - Sparsity and Compression](https://www.youtube.com/watch?v=Dt2WYkqZfbs&list=PLMrJAkhIeNNRHP5UA-gIimsXLQyHXxRty) is a fantastic YouTube playlist that goes over the theory of compressive sensing and implementations that show how this theory is leveraged to recover target signals from measurements.
+- [Mohammad-Djafari - Bayesian approach with prior models which enforce sparsity in signal and image processing](https://asp-eurasipjournals.springeropen.com/articles/10.1186/1687-6180-2012-52) provides a review of common sparsity-enforcing priors and their efficacy in the Bayesian setting for different applications.
 
 - [Ashok et. al. - Information Optimal Compressive Sensing](https://opg.optica.org/viewmedia.cfm?uri=AOPT-2013-JTu4A.22&seq=0)
