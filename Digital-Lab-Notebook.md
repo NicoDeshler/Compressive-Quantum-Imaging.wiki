@@ -4,16 +4,29 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 ### Week 9-28-2022
 
-[Hamiltonian Monte-Carlo](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo) is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
+[Hamiltonian Monte-Carlo (HMC)](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo)is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
 
 Suppose we have a target distribution $f(\mathbf{x})$ (does not have to be normalized) that we wish to sample from, and a chain of random vectors $\mathbf{X}_0,\mathbf{X}_1,\mathbf{X}_2,\ldots$ is required.
 
-The canonical position and momentum in Hamilton's equations are related by
+The canonical position and momentum are related to each other by Hamilton's equations 
 
 $$ \frac{dx_i}{dt} = \frac{\partial H}{\partial p_i}$$ 
 
 $$\frac{dp_i}{dt} = - \frac{\partial H}{\partial x_i} $$
 
+where $H$ is the Hamiltonian. Let $M$ be a mass matrix which is symmetric positive definite. Then the Hamiltonian is given by
+
+$$H(\mathbf{x},\mathbf{p}) = U(\mathbf{x}) + \frac{1}{2}\mathbf{p}^{T} M^{-1} \mathbf{p}$$
+
+where $U(\mathbf{x})$ is the potential energy. We relate the potential energy to the target distribution by $U(\mathbf{x}) = - ln(f(\mathbf{x}))$. Why does it make sense to define it in this way? Recall that in thermodynamics, the boltzmann factor for an energy-eigenstate $E_n$ is given by $\exp(-\frac{E_n}{\tau})$ where $\tau = k_{B}T$ in most textbooks. So if we define the log of $ln(f(\mathbf{x}))$ to be the energy, we are implicitly stating that $f(\mathbf{x})$ is a partition function.
+
+The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$ to generate the next proposal chain state. We do this via the leap-frog method (basically a form of Newton's method). The position and momentum vectors after a time $\Delta t$ are updated as follows
+
+$$ {\mathbf{p_{n}}} (t + \frac{\Delta t}{2}) = \mathbf{p}_{n} (t) - \frac{\Delta t}{2} \nabla U( \mathbf{x} )|_{\mathbf{x} =\mathbf{x}_n(t)}$$
+
+$$ \mathbf{x}_{n} (t + \Delta t) = \mathbf{x}_n(t) - \Delta t M^{-1} \mathbf{p}_n(t+\frac{\Delta t}{2})$$
+
+$$ \mathbf{p}_n(t+ \Delta t$$
 
 
 ### Week 9-4-2022
