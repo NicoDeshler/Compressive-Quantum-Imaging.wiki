@@ -1,8 +1,10 @@
-# The Digital Lab Notebook
+# Foreword
 
 Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the pre-print. This is in part for keeping track of the avenues I have explored and for motivating some of the more subtle design choices in the algorithm.
 
-### Week 8-28-2022
+-Nico Deshler
+
+## Week 8-28-2022
 
 [Hamiltonian Monte-Carlo (HMC)](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo)is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
 
@@ -18,18 +20,38 @@ where $H$ is the Hamiltonian. Let $M$ be a mass matrix which is symmetric positi
 
 $$H(\mathbf{x},\mathbf{p}) = U(\mathbf{x}) + \frac{1}{2}\mathbf{p}^{T} M^{-1} \mathbf{p}$$
 
-where $U(\mathbf{x})$ is the potential energy. We relate the potential energy to the target distribution by $U(\mathbf{x}) = - ln(f(\mathbf{x}))$. Why does it make sense to define it in this way? Recall that in thermodynamics, the boltzmann factor for an energy-eigenstate $E_n$ is given by $\exp(-\frac{E_n}{\tau})$ where $\tau = k_{B}T$ in most textbooks. So if we define the log of $ln(f(\mathbf{x}))$ to be the energy, we are implicitly stating that $f(\mathbf{x})$ is a partition function.
+where $U(\mathbf{x})$ is the potential energy. We relate the potential energy to the target distribution by $U(\mathbf{x}) = - ln(f(\mathbf{x}))$. Why does it make sense to define it in this way? Recall that in thermodynamics, the Boltzmann factor for an energy-eigenstate $E_n$ is given by $\exp(-\frac{E_n}{\tau})$ where $\tau = k_{B}T$ in most textbooks. So if we define the log of $ln(f(\mathbf{x}))$ to be the energy, we are implicitly stating that $f(\mathbf{x})$ is a partition function.
 
-The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$ to generate the next proposal chain state. We do this via the leap-frog method (basically a form of forward-Euler for coupled differential equations that includes an intermediate step). The position and momentum vectors after a time $\Delta t$ are updated as follows
+The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$) to generate the next proposal chain state. We do this via the leap-frog method (basically a form of forward-Euler for coupled differential equations that includes an intermediate step). The position and momentum vectors after a time $\Delta t$ are updated as follows
 
-$$ \mathbf{p}_n (t + \frac{\Delta t}{2}) = \mathbf{p}_n (t)  - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x} = \mathbf{x}_n (t)}$$
+$$ 
+\begin{align}
+\mathbf{p}_n (t + \frac{\Delta t}{2}) &= \mathbf{p}_n (t)  - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x} = \mathbf{x}_n (t)}\\
+\mathbf{x}_n (t + \Delta t) &= \mathbf{x}_n (t) - \Delta t M^{-1} \mathbf{p}_n (t+\frac{\Delta t}{2})\\
+\mathbf{p}_n (t + \Delta t) &=  \mathbf{p}_n (t + \frac{\Delta t}{2}) - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x}_n = \mathbf{x}_n (t+\Delta t)}
+\end{align}
+$$
 
-$$ \mathbf{x}_n (t + \Delta t) = \mathbf{x}_n (t) - \Delta t M^{-1} \mathbf{p}_n (t+\frac{\Delta t}{2})$$
+These updates are applied $L$ times to $\mathbf{x}_n(0)$ and $\mathbf{p}_n(0)$ get $\mathbf{x}_n(L \Delta t)$ and $\mathbf{p}_n(L \Delta t)$. The figurative particles (MCMC chain) evolves towards thermal equilibrium in this way. However, we include a Metropolis-Hastings step to determine whether the evolved sample gets accepted or not as the transition state for the $\mathbf{x}_n(L \Delta t)$ chain.
 
-$$ \mathbf{p}_n (t + \Delta t) =  \mathbf{p}_n (t + \frac{\Delta t}{2}) - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x}_n = \mathbf{x}_n (t+\Delta t)}$$
+$$ 
+\mathbf{X}_{n+1} \mid [\mathbf{X}_n = \mathbf{x}_n(0)] = 
+\begin{cases}
+\mathbf{x}_n(L \Delta t) \text{  with probability  } \alpha(\mathbf{x}_n(0),\mathbf{x}_n(L \Delta t))\\
+\mathbf{x}_n(0)  \text{  otherwise  }
+\end{cases}
+$$
+
+where the acceptance probability is related to the fractional probability (fractional Boltzmann factors) of the start and end states
+
+$$ \alpha(\mathbf{x}_n(0),\mathbf{x}_n(L \Delta t)) = \min \bigg( 1 , 
+\frac{ 
+\exp \big[ -H( \mathbf{x}_n (L \Delta t), \mathbf{p}_n (L \Delta t)) \big] }{
+\exp \big[ -H( \mathbf{x}_n (0),          \mathbf{p}_n (0))          \big] 
+}  \bigg)$$
 
 
-### Week 9-4-2022
+## Week 9-4-2022
 I Spoke to Kwan Kit Lee this week about posterior moment estimation. For simplicity, the algorithm currently employs [importance sampling](https://towardsdatascience.com/importance-sampling-introduction-e76b2c32e744) to estimate the mean and covariance of the posterior distribution after photons are collected. These two features are necessary for computing the optimal joint-parameter measurement operator $\hat{B}_{\gamma}$ in the subsequent adaptive measurement.
 
 I am currently running into the issue that the multinomial likelihood probability is too small for Matlab to numerically treat as a non-zero value. In other words, the probabilities for many of the samples begin to go below the dynamic range of a double-precision float. Because of this, I thought that perhaps it would be more valuable to work directly with the log-posterior. This transformation increases the dynamic range that we can handle for the posterior at the expense of reducing the precision of the probabilities.
@@ -48,14 +70,6 @@ To ground this in a physical example, suppose I have $n$ balls that I wish to th
 $$\text{Multinom}(\lbrace n_{i} \rbrace ; \lbrace p_{i} \rbrace ) = \frac{(\sum_{i=1} n_i)!}{n_1 ! \cdots n_m !} p^{n_1} \cdots p^{n_m}$$
 
 
-```diff
-+ TODO
-- Describe how dynamic range of float might be surpassed by this distribution for large $n$ and small $p_i$
-```
-
-
-
-
 After speaking with Kwan, he explained a method of artificially shifting the range of the posteriors into the dynamic range of the double-precision float by adding a constant to the log-posterior. In this shifted version, we can compute the mean and covariance of the posterior from samples more effectively.
 
 
@@ -71,6 +85,8 @@ $$ln(\mathbf{p}) \leftarrow  ln(\mathbf{p}) + c$$
 where, $$c \approx u_2 - max(ln(\mathbf{p}))$$
 
 
-We can use this to our advantage by when using importance sampling by...
+We can use this to our advantage by when using importance sampling in the following way.
+
+
 
 
