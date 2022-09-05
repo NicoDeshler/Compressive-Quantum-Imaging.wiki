@@ -2,7 +2,7 @@
 
 Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the pre-print. This is in part for keeping track of the avenues I have explored and for motivating some of the more subtle design choices in the algorithm.
 
-### Week 9-28-2022
+### Week 8-28-2022
 
 [Hamiltonian Monte-Carlo (HMC)](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo)is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
 
