@@ -10,4 +10,7 @@ diffraction limit](https://www.spiedigitallibrary.org/conference-proceedings-of-
 - [Helstrom - Cramer-Rao Inequalities of Operator-Valued Measures in Quantum Mechancis] is the paper that kicked off quantum parameter estimation as a whole under the Fisherian framework.
 
 # Resources on Compressive Sensing
+- [Ji and Carin - Bayesian Compressive Sensing](https://ieeexplore.ieee.org/document/4524050) provides an ideal derivation of the adaptive bayesian sensing scheme with sparsity priors. The authors explore a special case involving conjugate likelihoods and priors.
 - [Brunton - Sparsity and Compression](https://www.youtube.com/watch?v=Dt2WYkqZfbs&list=PLMrJAkhIeNNRHP5UA-gIimsXLQyHXxRty) is a fantastic YouTube playlist that goes over the theory of compressive sensing and implementations that show how this theory is leveraged to recover target signals from measurements.
+
+- [Ashok et. al. - Information Optimal Compressive Sensing](https://opg.optica.org/viewmedia.cfm?uri=AOPT-2013-JTu4A.22&seq=0)
