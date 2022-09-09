@@ -90,16 +90,23 @@ Therefore,
 
 $$e^{c} \mathbf{p}$$
 
+
 We can use this to our advantage by when using importance sampling in the following way. Let us briefly review how importance sampling works. Suppose we have a target distribution $h[x] \propto g[x]$ that we wish to compute the expectation of. We 'do not' have access to $h[x]$ (i.e. we cannot draw samples from $h[x]$ but we 'can' compute $g[x]$ ). Let us suppose we instead have access to a reference distribution $f[x]$.
 
-Note the following sequence of relations
+Note the following sequence of relations for the expectation of a random variable $X$ with pmf $h[x]$ :
 
-$$\mathbb{E}_{h} =  $$
+$$\mathbb{E} _h [X] = \sum _\chi h[x] x = \sum _\chi  f[x] \frac{h[x]}{f[x]} x = \mathbb{E} _f \bigg[ \frac{h[X]}{f[X]} X \bigg]$$
 
+To numerically approximate this expectation suppose we draw $N$ iid samples $x_i$ from the reference distribution $f[x]$. Then by the central limit theorem we have the following fact
 
+$$\mathbb{E} _h [X] = \mathbb{E} _f \bigg[ \frac{h[X]}{f[X]} X \bigg]  = \lim _{ N \rightarrow \infty } \frac{1}{N} \sum_i \frac{h[x_i]}{f[x_i]} x_i$$
 
-### Importance Sampling Details
+Again, we cannot compute $h[x]$ but we can compute $g[x] = \alpha \cdot h[x]$ for some unknown constant $\alpha$. Thus,
 
+$$\mathbb{E}_g [X] = \alpha \mathbb{E}_h [X] = \lim _{ N \rightarrow \infty } \frac{\alpha}{N} \sum_i \frac{g[x_i]}{f[x_i]} x_i$$
 
+To approximate $\alpha$, we perform the computation,
 
+$$\alpha = \lim _{ N \rightarrow \infty } \frac{1}{N} \sum_i \frac{g[x_i]}{f[x_i]}$$
 
+In the context of our problem, $g[x] = g(\mathbf{\theta}|\mathbf{l}) = p(\mathbf{l}|\mathbf{\theta})p _0 (\mathbf{\theta})$
