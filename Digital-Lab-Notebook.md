@@ -89,7 +89,7 @@ $$c \approx u_2 - max(ln(\mathbf{p}))$$
 Therefore,
 $$ e^{c} \mathbf{p} $$
 
-We can use this to our advantage by when using importance sampling in the following way. Let us briefly review how importance sampling works. Suppose we have a target distribution $h(x) \propto g(x)$ that we wish to compute the expectation of. We 'do not' have access to $h(x)$ (i.e. we cannot draw samples from $h(x)$ but we 'can' compute $g(x)$).
+We can use this to our advantage by when using importance sampling in the following way. Let us briefly review how importance sampling works. Suppose we have a target distribution $h(x) \propto g(x)$ that we wish to compute the expectation of. We 'do not' have access to $h(x)$ (i.e. we cannot draw samples from $h(x)$ but we 'can' compute $g(x)$ ).
 
 
 ### Importance Sampling Details
