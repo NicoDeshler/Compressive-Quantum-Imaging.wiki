@@ -86,7 +86,7 @@ where,
 
 $$c \approx u_2 - max(ln(\mathbf{p}))$$
 
-This amounts to multiplying the posteriors by $e^s$ so that $\mathbf{p} \leftarrow e^s \mathbf{p}$.
+This amounts to multiplying the posteriors by $e^s$ so that $\mathbf{p} \rightarrow e^s \mathbf{p}$.
 
 
 
@@ -108,4 +108,4 @@ To approximate $\alpha$, we perform the computation,
 
 $$\alpha = \lim _{ N \rightarrow \infty } \frac{1}{N} \sum_i \frac{g[x_i]}{f[x_i]}$$
 
-In the context of the posterior sampling problem coupled with Kwan's rescaling technique, we have $g[x]$ being $e^c p(\mathbf{l}|\mathbf{\theta})p _0 (\mathbf{\theta})$
+In the context of the posterior sampling problem coupled with Kwan's rescaling technique, we have the function $p(\mathbf{l}|\mathbf{\theta})p _0 (\mathbf{\theta})$ which is proportional to the posterior $p(\mathbf{\theta}|\mathbf{l})$ by a factor of $\frac{1}{p(\mathbf{k})}$, the inverse of the marginal measurement probability. 
