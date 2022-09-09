@@ -78,17 +78,16 @@ $$ ln(p(\mathbf{\theta}|\mathbf{l})) = ln(p(\mathbf{l}|\mathbf{\theta})) + ln(p_
 Smallest and largest numbers that matlab can represent are `realmin` and `realmax` which we will denote as $u_1$ and $u_2$ respectively. 
 Let the vector of posterior probabilities computed for a collection of sample vector parameters $\mathbf{\theta_i}$ be  $\mathbf{p} = [p(\mathbf{\theta_1}|\mathbf{l}),p(\mathbf{\theta_2}|\mathbf{l}),\ldots,p(\mathbf{\theta_N}|\mathbf{l})]^{T}$.
 
- We can rescale the log-posteriors $ln(\mathbf{p})$ to fall more within the range $[ln(u_1), ln(u_2)]$ by adding a constant $c$. This amounts to multiplying the posteriors by $e^c$.
+ We can rescale the log-posteriors $ln(\mathbf{p})$ to fall more within the range $[ln(u_1), ln(u_2)]$ by including an additive constant $s$
 
-$$ln(\mathbf{p}) \leftarrow  ln(\mathbf{p}) + c$$
+$$ln(\mathbf{p}) \leftarrow  ln(\mathbf{p}) + s$$
 
 where, 
 
 $$c \approx u_2 - max(ln(\mathbf{p}))$$
 
-Therefore,
+This amounts to multiplying the posteriors by $e^s$ so that $\mathbf{p} \leftarrow e^s \mathbf{p}$.
 
-$$e^{c} \mathbf{p}$$
 
 
 We can use this to our advantage by when using importance sampling in the following way. Let us briefly review how importance sampling works. Suppose we have a target distribution $h[x] \propto g[x]$ that we wish to compute the expectation of. We 'do not' have access to $h[x]$ (i.e. we cannot draw samples from $h[x]$ but we 'can' compute $g[x]$ ). Let us suppose we instead have access to a reference distribution $f[x]$.
