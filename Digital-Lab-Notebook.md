@@ -108,4 +108,4 @@ To approximate $\alpha$, we perform the computation,
 
 $$\alpha = \lim _{ N \rightarrow \infty } \frac{1}{N} \sum_i \frac{g[x_i]}{f[x_i]}$$
 
-In the context of the posterior sampling problem coupled with Kwan's rescaling technique, $g[x]$ takes the role of $e^{s} \cdot p(\mathbf{l}|\mathbf{\theta})p _0 (\mathbf{\theta})$ which is proportional to the posterior $p(\mathbf{\theta}|\mathbf{l})$ by a factor of $\frac{e ^{-s}}{p(\mathbf{l})}$.
+In the context of the posterior sampling problem coupled with Kwan's rescaling technique, $g[x]$ takes the role of $e^{s} \cdot p(\mathbf{l}|\mathbf{\theta})p _0 (\mathbf{\theta})$ which is proportional to the posterior $p(\mathbf{\theta}|\mathbf{l})$ by a factor of $\alpha = \frac{e ^{-s}}{p(\mathbf{l})}$.
