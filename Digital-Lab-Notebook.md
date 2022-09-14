@@ -1,54 +1,15 @@
 # Foreword
 
-Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the pre-print. This is in part for keeping track of the avenues I have explored and for motivating some of the more subtle design choices in the algorithm.
+Here I will be posting weekly progress updates summarizing new ideas, implementations, and results that I have produced to build and improve this quantum super-resolution imaging algorithm. I will try to describe any mathematical details introduced in the implementation of the algorithm that are not fully discussed in the pre-print. This is in part for keeping track of the avenues I have explored and for motivating some of the more subtle design choices in the algorithm. For accessibility, the Notebook entries are organized from most recent to most historic as one scrolls downwards.
 
 -Nico Deshler
 
-## Week 8-28-2022
+***
 
-[Hamiltonian Monte-Carlo (HMC)](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo) is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
+## Week 9-11-2022
+I have begun implementing the log rescaling approach detailed last week in the importance sampling routine. 
 
-Suppose we have a target distribution $f(\mathbf{x})$ (does not have to be normalized) that we wish to sample from, and a chain of random vectors $\mathbf{X}_0,\mathbf{X}_1,\mathbf{X}_2,\ldots$ is required.
-
-The canonical position and momentum are related to each other by Hamilton's equations 
-
-$$ \frac{dx_i}{dt} = \frac{\partial H}{\partial p_i}$$ 
-
-$$\frac{dp_i}{dt} = - \frac{\partial H}{\partial x_i} $$
-
-where $H$ is the Hamiltonian. Let $M$ be a mass matrix which is symmetric positive definite. Then the Hamiltonian is given by
-
-$$H(\mathbf{x},\mathbf{p}) = U(\mathbf{x}) + \frac{1}{2}\mathbf{p}^{T} M^{-1} \mathbf{p}$$
-
-where $U(\mathbf{x})$ is the potential energy. We relate the potential energy to the target distribution by $U(\mathbf{x}) = - ln(f(\mathbf{x}))$. Why does it make sense to define it in this way? Recall that in thermodynamics, the Boltzmann factor for an energy-eigenstate $E_n$ is given by $\exp(-\frac{E_n}{\tau})$ where $\tau = k_{B}T$ in most textbooks. So if we define the log of $ln(f(\mathbf{x}))$ to be the energy, we are implicitly stating that $f(\mathbf{x})$ is a partition function.
-
-The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$) to generate the next proposal chain state. We do this via the leap-frog method (basically a form of forward-Euler for coupled differential equations that includes an intermediate step). The position and momentum vectors after a time $\Delta t$ are updated as follows
-
-$$ 
-\begin{align}
-\mathbf{p}_n (t + \frac{\Delta t}{2}) &= \mathbf{p}_n (t)  - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x} = \mathbf{x}_n (t)}\\
-\mathbf{x}_n (t + \Delta t) &= \mathbf{x}_n (t) - \Delta t M^{-1} \mathbf{p}_n (t+\frac{\Delta t}{2})\\
-\mathbf{p}_n (t + \Delta t) &=  \mathbf{p}_n (t + \frac{\Delta t}{2}) - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x}_n = \mathbf{x}_n (t+\Delta t)}
-\end{align}
-$$
-
-These updates are applied $L$ times to $\mathbf{x}_n(0)$ and $\mathbf{p}_n(0)$ get $\mathbf{x}_n(L \Delta t)$ and $\mathbf{p}_n(L \Delta t)$. The figurative particles (MCMC chain) evolves towards thermal equilibrium in this way. However, we include a Metropolis-Hastings step to determine whether the evolved sample gets accepted or not as the transition state for the $\mathbf{x}_n(L \Delta t)$ chain.
-
-$$ 
-\mathbf{X}_{n+1} \mid [\mathbf{X}_n = \mathbf{x}_n(0)] = 
-\begin{cases}
-\mathbf{x}_n(L \Delta t) \text{  with probability  } \alpha(\mathbf{x}_n(0),\mathbf{x}_n(L \Delta t))\\
-\mathbf{x}_n(0)  \text{  otherwise  }
-\end{cases}
-$$
-
-where the acceptance probability is related to the fractional probability (fractional Boltzmann factors) of the start and end states
-
-$$ \alpha(\mathbf{x}_n(0),\mathbf{x}_n(L \Delta t)) = \min \bigg( 1 , 
-\frac{ 
-\exp \big[ -H( \mathbf{x}_n (L \Delta t), \mathbf{p}_n (L \Delta t)) \big] }{
-\exp \big[ -H( \mathbf{x}_n (0),          \mathbf{p}_n (0))          \big] 
-}  \bigg)$$
+Another implementation detail I am considering refining is the granularity of the object plane discretization. Currently, the object plane is discretized to the dimensionality of the target image. For example, if the input image is 2x2 there are only 4 samples total of the optical field in the object plane. However, this means that when we project into an HG modal basis, we are only sampling the field and modal functions at 4 points. Perhaps instead it would be more valuable to upsample the image (and hence the object plane) to a level that more finely samples the modal functions.
 
 
 ## Week 9-4-2022
@@ -109,3 +70,50 @@ To approximate $\alpha$, we perform the computation,
 $$\alpha = \lim _{ N \rightarrow \infty } \frac{1}{N} \sum_i \frac{g[x_i]}{f[x_i]}$$
 
 In the context of the posterior sampling problem coupled with Kwan's rescaling technique, $g[x]$ takes the role of $e^{s} \cdot p(\mathbf{l}|\mathbf{\theta})p _0 (\mathbf{\theta})$ which is proportional to the posterior $p(\mathbf{\theta}|\mathbf{l})$ by a factor of $\alpha = \frac{e ^{-s}}{p(\mathbf{l})}$.
+
+
+## Week 8-28-2022
+
+[Hamiltonian Monte-Carlo (HMC)](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo) is a method that uses the log-posterior and its gradient to efficiently sample a posterior distribution. This is a Markov Chain Monte-Carlo approach that uses Hamiltonian physics to evolve the current state of the chain into a proposal for the next state of the chain. The Hamiltonian that governs the dynamics this evolution is given by a Boltzmann-like partition function defined in terms of the target distribution. The idea is that, by evolving the state with this thermal Hamiltonian, the samples will come to thermal equilibrium (i.e. samples drawn from the chain follow the target distribution). The mathematics of this approach are as follows:
+
+Suppose we have a target distribution $f(\mathbf{x})$ (does not have to be normalized) that we wish to sample from, and a chain of random vectors $\mathbf{X}_0,\mathbf{X}_1,\mathbf{X}_2,\ldots$ is required.
+
+The canonical position and momentum are related to each other by Hamilton's equations 
+
+$$ \frac{dx_i}{dt} = \frac{\partial H}{\partial p_i}$$ 
+
+$$\frac{dp_i}{dt} = - \frac{\partial H}{\partial x_i} $$
+
+where $H$ is the Hamiltonian. Let $M$ be a mass matrix which is symmetric positive definite. Then the Hamiltonian is given by
+
+$$H(\mathbf{x},\mathbf{p}) = U(\mathbf{x}) + \frac{1}{2}\mathbf{p}^{T} M^{-1} \mathbf{p}$$
+
+where $U(\mathbf{x})$ is the potential energy. We relate the potential energy to the target distribution by $U(\mathbf{x}) = - ln(f(\mathbf{x}))$. Why does it make sense to define it in this way? Recall that in thermodynamics, the Boltzmann factor for an energy-eigenstate $E_n$ is given by $\exp(-\frac{E_n}{\tau})$ where $\tau = k_{B}T$ in most textbooks. So if we define the log of $ln(f(\mathbf{x}))$ to be the energy, we are implicitly stating that $f(\mathbf{x})$ is a partition function.
+
+The HMC algorithm requires that we numerically integrate the equations of motion for the state vector by $L$ steps (or equivalently some time $T = L \Delta t$) to generate the next proposal chain state. We do this via the leap-frog method (basically a form of forward-Euler for coupled differential equations that includes an intermediate step). The position and momentum vectors after a time $\Delta t$ are updated as follows
+
+$$ 
+\begin{align}
+\mathbf{p}_n (t + \frac{\Delta t}{2}) &= \mathbf{p}_n (t)  - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x} = \mathbf{x}_n (t)}\\
+\mathbf{x}_n (t + \Delta t) &= \mathbf{x}_n (t) - \Delta t M^{-1} \mathbf{p}_n (t+\frac{\Delta t}{2})\\
+\mathbf{p}_n (t + \Delta t) &=  \mathbf{p}_n (t + \frac{\Delta t}{2}) - \frac{ \Delta t}{2} \nabla{U( \mathbf{x} )} \mid _{\mathbf{x}_n = \mathbf{x}_n (t+\Delta t)}
+\end{align}
+$$
+
+These updates are applied $L$ times to $\mathbf{x}_n(0)$ and $\mathbf{p}_n(0)$ get $\mathbf{x}_n(L \Delta t)$ and $\mathbf{p}_n(L \Delta t)$. The figurative particles (MCMC chain) evolves towards thermal equilibrium in this way. However, we include a Metropolis-Hastings step to determine whether the evolved sample gets accepted or not as the transition state for the $\mathbf{x}_n(L \Delta t)$ chain.
+
+$$ 
+\mathbf{X}_{n+1} \mid [\mathbf{X}_n = \mathbf{x}_n(0)] = 
+\begin{cases}
+\mathbf{x}_n(L \Delta t) \text{  with probability  } \alpha(\mathbf{x}_n(0),\mathbf{x}_n(L \Delta t))\\
+\mathbf{x}_n(0)  \text{  otherwise  }
+\end{cases}
+$$
+
+where the acceptance probability is related to the fractional probability (fractional Boltzmann factors) of the start and end states
+
+$$ \alpha(\mathbf{x}_n(0),\mathbf{x}_n(L \Delta t)) = \min \bigg( 1 , 
+\frac{ 
+\exp \big[ -H( \mathbf{x}_n (L \Delta t), \mathbf{p}_n (L \Delta t)) \big] }{
+\exp \big[ -H( \mathbf{x}_n (0),          \mathbf{p}_n (0))          \big] 
+}  \bigg)$$
