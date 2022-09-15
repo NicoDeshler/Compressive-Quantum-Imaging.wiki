@@ -7,7 +7,11 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 ***
 
 ## Week 9-11-2022
-I have begun implementing the log rescaling approach detailed last week in the importance sampling routine. 
+I have begun implementing the log rescaling approach detailed last week in the importance sampling routine. The number of valid samples is greatly improved from previous iterations even when applying cumulative likelihood (which should become harder to sammple as the number iterations increases). I have made one adaptation to shift parameter $s$. Instead of choosing $s = log(realmax) - max(log(\vec{p}))$, I instead choose $s$ to be the shift which puts the maximum number of log posteriors in the window $[log(realmin), log(realmax)]$. Mathematically, let us define a constant $c$ as a parameter for the set 
+
+$\mathcal{P}_{c} = \bigg[ log(\vec{p}) + c \quad | \quad log(\vec{p}) + c \in  [log(realmin), log(realmax)] \bigg]$. Then, we choose $s$ by the $c$ tha maximizes the cardinality of $P_{c}$. 
+
+$s = argmax_{c} \mid \mathcal{P}_{c} \mid$
 
 Another implementation detail I am considering refining is the granularity of the object plane discretization. Currently, the object plane is discretized to the dimensionality of the target image. For example, if the input image is 2x2 there are only 4 samples total of the optical field in the object plane. However, this means that when we project into an HG modal basis, we are only sampling the field and modal functions at 4 points. Perhaps instead it would be more valuable to upsample the image (and hence the object plane) to a level that more finely samples the modal functions.
 
