@@ -9,7 +9,9 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 ## Week 9-11-2022
 I have begun implementing the log rescaling approach detailed last week in the importance sampling routine. The number of valid samples is greatly improved from previous iterations even when applying cumulative likelihood (which should become harder to sammple as the number iterations increases). I have made one adaptation to shift parameter $s$. Instead of choosing $s = log(realmax) - max(log(\vec{p}))$, I instead choose $s$ to be the shift which puts the maximum number of log posteriors in the window $[log(realmin), log(realmax)]$. Mathematically, let us define a constant $c$ as a parameter for the set 
 
-$\mathcal{P}_{c} = \bigg[ log(\vec{p}) + c \quad | \quad log(\vec{p}) + c \in  [log(realmin), log(realmax)] \bigg]$. Then, we choose $s$ by the $c$ tha maximizes the cardinality of $P_{c}$. 
+$\mathcal{P}_{c} = \bigg[ log(\vec{p}) + c \quad | \quad log(\vec{p}) + c \in  [log(realmin), log(realmax)] \bigg] $
+
+Then, we choose $s$ by finding the $c$ which maximizes the cardinality of $P_{c}$ 
 
 $s = argmax_{c} \mid \mathcal{P}_{c} \mid$
 
