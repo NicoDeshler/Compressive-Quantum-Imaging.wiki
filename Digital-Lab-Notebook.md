@@ -11,6 +11,15 @@ I have begun implementing the log rescaling approach detailed last week in the i
 
 Another implementation detail I am considering refining is the granularity of the object plane discretization. Currently, the object plane is discretized to the dimensionality of the target image. For example, if the input image is 2x2 there are only 4 samples total of the optical field in the object plane. However, this means that when we project into an HG modal basis, we are only sampling the field and modal functions at 4 points. Perhaps instead it would be more valuable to upsample the image (and hence the object plane) to a level that more finely samples the modal functions.
 
+After discussing the principles of open science to the group we have decided to move forward with some actionable items:
+- Setting up I2SL github account
+- Setting up I2SL slack channel
+- Writing up lab notation guide
+- Writing up onboarding procedure for new members (documentation protocols, using git, collaboration on version control etc.)
+
+
+Prof Ashok asked whether Github and Overleaf documents could be linked. It turns out they can and the details of this cross-platform functionality are [given here](https://www.overleaf.com/learn/how-to/Using_Git_and_GitHub#Overleaf_GitHub_Synchronization). THis requires the paid premium version of Overleaf though.
+
 
 ## Week 9-4-2022
 I Spoke to Kwan Kit Lee this week about posterior moment estimation. For simplicity, the algorithm currently employs [importance sampling](https://towardsdatascience.com/importance-sampling-introduction-e76b2c32e744) to estimate the mean and covariance of the posterior distribution after photons are collected. These two features are necessary for computing the optimal joint-parameter measurement operator $\hat{B}_{\gamma}$ in the subsequent adaptive measurement.
