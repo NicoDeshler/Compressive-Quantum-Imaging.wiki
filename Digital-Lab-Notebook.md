@@ -30,9 +30,9 @@ $$\implies \log(g(x_i)) < \log(realmax) + \log(f(x_i)) \qquad \forall x_i$$
 
 so
 
-$$s_i =  [ \log(realmax) + \log(f(x_i)) ] - log(g(x_i))$$
+$$s_i \leq [ \log(realmax) + \log(f(x_i)) ] - log(g(x_i)) \qquad \forall x_i$$
 
-but since we need to apply just one shift to all the entries, we pick $s = min(s_i)$ so that the inequality is held for all $x_i$. Thus,
+but since we need to apply just one shift to all the entries, we pick the global lower bound shift $s = min(s_i)$ so that the inequality is held for all $x_i$. Thus,
 
 $$log(g(x_i)) \leftarrow log(g(x_i)) + s$$ 
 
