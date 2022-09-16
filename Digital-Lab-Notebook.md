@@ -15,6 +15,31 @@ Then, we choose $s$ by finding the $c$ which maximizes the cardinality of $P_{c}
 
 $s = argmax_{c} \mid \mathcal{P}_{c} \mid$
 
+
+UPDATE 91-16-2022:
+
+I realized that shifting the log posteriors by the amount which maximizes the number of samples whose log posteriors fall into the interval $[log(realmin),log(realmax)]$ was a bad idea because this scheme may eliminate samples with the highest log posterior. These are the most valuable samples as they indicate where the bulk of the pdf is. Instead I realized that there is a new bound we must enforce with the log shift given the details of importance sampling.
+
+$$\log(g(x_i)/f(x_i)) < \log(realmax) \qquad \forall x_i$$
+
+which is equivalent to 
+
+$$\log(g(x_i)) - \log(f(x_i)) < \log(realmax)$$
+
+$$\implies \log(g(x_i)) < \log(realmax) + \log(f(x_i)) \qquad \forall x_i$$
+
+so
+
+$$s_i =  ( \log(realmax) + \log(f(x_i) ) - log(g(x_i))$$
+
+but since we need to apply just one shift to all the entries, we pick $s = min(s_i)$ so that the inequality is held for all $x_i$. Thus,
+
+$$log(g(x_i)) \leftarrow log(g(x_i)) + s$$ 
+
+
+
+
+
 Another implementation detail I am considering refining is the granularity of the object plane discretization. Currently, the object plane is discretized to the dimensionality of the target image. For example, if the input image is 2x2 there are only 4 samples total of the optical field in the object plane. However, this means that when we project into an HG modal basis, we are only sampling the field and modal functions at 4 points. Perhaps instead it would be more valuable to upsample the image (and hence the object plane) to a level that more finely samples the modal functions.
 
 After discussing the principles of open science to the group we have decided to move forward with some actionable items:
