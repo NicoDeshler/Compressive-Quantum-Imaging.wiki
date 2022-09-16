@@ -30,7 +30,7 @@ $$\implies \log(g(x_i)) < \log(realmax) + \log(f(x_i)) \qquad \forall x_i$$
 
 so
 
-$$s_i =  ( \log(realmax) + \log(f(x_i) ) - log(g(x_i))$$
+$$s_i =  [ \log(realmax) + \log(f(x_i)) ] - log(g(x_i))$$
 
 but since we need to apply just one shift to all the entries, we pick $s = min(s_i)$ so that the inequality is held for all $x_i$. Thus,
 
