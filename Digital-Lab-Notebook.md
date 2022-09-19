@@ -6,6 +6,20 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 ***
 
+## Week 9-18-2022
+
+
+After running reconstructions with the log-posterior shift applied, I found that the cumulative likelihood approach was not as effective as casting the posterior into the same form as the prior (at least for GBM).
+
+
+After finding the bug in the covariance matrix calculation, the problem that I think lies at the root of remaining scalability issues is the granularity with which I am discritizing the image plane. If the discretization granularity is low then the HG modes are represented with poor fidelity. This affects probabilities for photon counts in different modes - I've observed that the residual mode (i.e. the mode consisting of all modes not in the truncated subspace of HG modes) receives a large number of photon counts even when the truncation dimension very large. I don't think this should be happening.
+
+Kwan's implementation for imaging constellations does not have to contend with the issue of image plane discretization because he finds a closed form for the projection of the HG modes onto the field at the image plane for a scene consisting of point sources. In my case though, I have been numerically computing the projection of the HG modes and the field at the image plane because I wanted to leave the algorithm adaptable to any wavelet bases. Like Kwan's work, my formulation can be cast into closed form description, however it first requires specifying a wavelet basis. While I have been using the 'Haar' wavelets in these simulations, I opted for a numerical integration method in case we wanted to explore other wavelet bases. Therefore, I think there is reason to try the following:
+
+1. increase the sampling density of the image plane
+2. fix the wavelet basis to 'haar' and calculate the necessary integrals in closed form.
+
+
 ## Week 9-11-2022
 I have begun implementing the log rescaling approach detailed last week in the importance sampling routine. The number of valid samples is greatly improved from previous iterations even when applying cumulative likelihood (which should become harder to sammple as the number iterations increases). I have made one adaptation to shift parameter $s$. Instead of choosing $s = log(realmax) - max(log(\vec{p}))$, I instead choose $s$ to be the shift which puts the maximum number of log posteriors in the window $[log(realmin), log(realmax)]$. Mathematically, let us define a constant $c$ as a parameter for the set 
 
@@ -16,7 +30,18 @@ Then, we choose $s$ by finding the $c$ which maximizes the cardinality of $P_{c}
 $s = argmax_{c} \mid \mathcal{P}_{c} \mid$
 
 
-UPDATE 91-16-2022:
+Another implementation detail I am considering refining is the granularity of the object plane discretization. Currently, the object plane is discretized to the dimensionality of the target image. For example, if the input image is 2x2 there are only 4 samples total of the optical field in the object plane. However, this means that when we project into an HG modal basis, we are only sampling the field and modal functions at 4 points. Perhaps instead it would be more valuable to upsample the image (and hence the object plane) to a level that more finely samples the modal functions.
+
+After discussing the principles of open science to the group we have decided to move forward with some actionable items:
+- Setting up I2SL github account
+- Setting up I2SL slack channel
+- Writing up lab notation guide
+- Writing up onboarding procedure for new members (documentation protocols, using git, collaboration on version control etc.)
+
+
+Prof Ashok asked whether Github and Overleaf documents could be linked. It turns out they can and the details of this cross-platform functionality are [given here](https://www.overleaf.com/learn/how-to/Using_Git_and_GitHub#Overleaf_GitHub_Synchronization). THis requires the paid premium version of Overleaf though.
+
+**UPDATE 9-16-2022:**
 
 I realized that shifting the log posteriors by the amount which maximizes the number of samples whose log posteriors fall into the interval $[log(realmin),log(realmax)]$ was a bad idea because this scheme may eliminate samples with the highest log posterior. These are the most valuable samples as they indicate where the bulk of the pdf is. Instead I realized that there is a new bound we must enforce with the log shift given the details of importance sampling.
 
@@ -36,21 +61,7 @@ but since we need to apply just one shift to all the entries, we pick the global
 
 $$log(g(x_i)) \leftarrow log(g(x_i)) + s$$ 
 
-
-
-
-
-Another implementation detail I am considering refining is the granularity of the object plane discretization. Currently, the object plane is discretized to the dimensionality of the target image. For example, if the input image is 2x2 there are only 4 samples total of the optical field in the object plane. However, this means that when we project into an HG modal basis, we are only sampling the field and modal functions at 4 points. Perhaps instead it would be more valuable to upsample the image (and hence the object plane) to a level that more finely samples the modal functions.
-
-After discussing the principles of open science to the group we have decided to move forward with some actionable items:
-- Setting up I2SL github account
-- Setting up I2SL slack channel
-- Writing up lab notation guide
-- Writing up onboarding procedure for new members (documentation protocols, using git, collaboration on version control etc.)
-
-
-Prof Ashok asked whether Github and Overleaf documents could be linked. It turns out they can and the details of this cross-platform functionality are [given here](https://www.overleaf.com/learn/how-to/Using_Git_and_GitHub#Overleaf_GitHub_Synchronization). THis requires the paid premium version of Overleaf though.
-
+I also found that there was a bug in how I was calculating the covariance matrix in importance sampling. 
 
 ## Week 9-4-2022
 I Spoke to Kwan Kit Lee this week about posterior moment estimation. For simplicity, the algorithm currently employs [importance sampling](https://towardsdatascience.com/importance-sampling-introduction-e76b2c32e744) to estimate the mean and covariance of the posterior distribution after photons are collected. These two features are necessary for computing the optimal joint-parameter measurement operator $\hat{B}_{\gamma}$ in the subsequent adaptive measurement.
