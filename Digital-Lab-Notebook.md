@@ -21,7 +21,13 @@ Kwan's implementation for imaging constellations does not have to contend with t
 
 
 ### Initializing covaraince matrix $\Sigma_1$
-For sparsity parameter $q \approx 0.25$, I found that the spread of non-sparse elements in the GBM prior spans $\Delta = 10^{-(d-1)}$ where $d$ is the wavelet decomposition level. Therefor I've decided to initialize the covariance matrix of the GBM prior to $\Sigma_1 = \Delta^2 I$.
+For sparsity parameter $q \approx 0.25$, I found that the spread of non-sparse elements in the GBM prior spans $\Delta = 10^{-(d-1)}$ where $d$ is the wavelet decomposition level. Therefore I've decided to initialize the covariance matrix of the GBM prior to $\Sigma_1 = \Delta^2 I$.
+
+### To Do:
+- Average the reconstructions for multiple stochastic realizations of the photon measurements for the same target image (eliminate possibility of variability to stochastic nature of photon counts as opposed to object-dependent reconstruction fidelity)
+- Explore new error metrics: break error up into non-zero coeff component (sparse coeff error) error and zero coeff component error (residual error). Use Minkowski error.
+- 
+ 
 
 
 
