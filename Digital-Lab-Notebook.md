@@ -20,6 +20,11 @@ Kwan's implementation for imaging constellations does not have to contend with t
 2. fix the wavelet basis to 'haar' and calculate the necessary integrals in closed form.
 
 
+# Initializing covaraince matrix $\Sigma_1$
+For sparsity parameter $q \approx 0.25$, the spread of non-sparse elements in the GBM prior spans $\Delta = 10^{-(d-1)}$ where $d$ is the wavelet decomposition level. Therefor I've decided to initialize the covariance matrix of the GBM prior to $\Sigma_1 = \Delta^2 I$.
+
+
+
 ## Week 9-11-2022
 I have begun implementing the log rescaling approach detailed last week in the importance sampling routine. The number of valid samples is greatly improved from previous iterations even when applying cumulative likelihood (which should become harder to sammple as the number iterations increases). I have made one adaptation to shift parameter $s$. Instead of choosing $s = log(realmax) - max(log(\vec{p}))$, I instead choose $s$ to be the shift which puts the maximum number of log posteriors in the window $[log(realmin), log(realmax)]$. Mathematically, let us define a constant $c$ as a parameter for the set 
 
