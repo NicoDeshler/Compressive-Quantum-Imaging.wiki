@@ -20,8 +20,8 @@ Kwan's implementation for imaging constellations does not have to contend with t
 2. fix the wavelet basis to 'haar' and calculate the necessary integrals in closed form.
 
 
-# Initializing covaraince matrix $\Sigma_1$
-For sparsity parameter $q \approx 0.25$, the spread of non-sparse elements in the GBM prior spans $\Delta = 10^{-(d-1)}$ where $d$ is the wavelet decomposition level. Therefor I've decided to initialize the covariance matrix of the GBM prior to $\Sigma_1 = \Delta^2 I$.
+### Initializing covaraince matrix $\Sigma_1$
+For sparsity parameter $q \approx 0.25$, I found that the spread of non-sparse elements in the GBM prior spans $\Delta = 10^{-(d-1)}$ where $d$ is the wavelet decomposition level. Therefor I've decided to initialize the covariance matrix of the GBM prior to $\Sigma_1 = \Delta^2 I$.
 
 
 
