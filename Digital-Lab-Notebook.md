@@ -26,7 +26,7 @@ For sparsity parameter $q \approx 0.25$, I found that the spread of non-sparse e
 ### To Do:
 - Average the reconstructions for multiple stochastic realizations of the photon measurements for the same target image (eliminate possibility of variability to stochastic nature of photon counts as opposed to object-dependent reconstruction fidelity)
 - Explore new error metrics: break error up into non-zero coeff component (sparse coeff error) error and zero coeff component error (residual error). Use Minkowski error.
-- 
+- Initialize the estimate of $\vec{a}$ by linearly transforming the direct imaging estimate.
  
 
 
