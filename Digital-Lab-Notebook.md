@@ -7,14 +7,17 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 ***
 # Week 9-25-2022
 
-Theory Updates
+Theory Updates:
+
 - Wrote up derivation for wavelet operators 
 - Wrote up clarification piece on object vs image plane hilbert spaces and defintioin of the density
 - Wrote up derivation of the QFI matrix for the wavelet coefficients.
 
-Algorithm Updates
+Algorithm Updates:
 -I found another bug. I was applying an inverse wavelet transform rather than a forward wavelet transform when computing the A_i operators (the wavelet operators)
+
 - I discovered that granularity with which we discretize the image plane has a major effect on whether or not the density operator is trace-1. This is related to the numerical integration step I had mentioned to you on Tuesday which is necessary for defining the wavelet operators in the HG basis. I've since rewritten part of the code so that the number of wavelet coefficients we wish to estimate is independent of the dimensionality image plane discretization. I will send you an image shortly that compares the numerically and analytically computed values of the wavelet operator traces as a function of the image-plane discretization.
+
 -I've rewritten the posterior calculation routine to leverage vectorization as much as possible without breaking due to Matlab's memory limits. I am now computing the posteriors for batches of samples in a vectorized fashion rather than 1-by-1 with a loop. This has drastically sped up the rate at which posterior samples are processed. On my local machine I can compute the posteriors for 100,000 samples of the a-vector in <1 minute. Previously this took about 5-10 minutes.
 
 
