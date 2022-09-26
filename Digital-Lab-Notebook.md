@@ -21,7 +21,7 @@ $$Q _{\mu \nu} = \frac{1}{4} Re \bigg(\sum _{\rho_i + \rho_j \neq 0} \rho_i \fra
 
 Algorithm Updates:
 
-- Bug discovered: An inverse wavelet transform was being applied to $g(X,Y) rather than a forward wavelet transform when computing the $\hat{A}_i$ operators (the wavelet operators)
+- Bug discovered: An inverse wavelet transform was being applied to $g(X,Y)$ rather than a forward wavelet transform when computing the $\hat{A}_i$ operators (the wavelet operators)
 
 - Bug discovered: The granularity with which we discretize the image plane has a major effect on whether or not the density operator is trace-1. This is related to the numerical integration step performed in the evaluation of the wavelet operator equation represented in the HG basis. I've since rewritten part of the code so that the number of wavelet coefficients we wish to estimate is independent of the dimensionality image plane discretization.
 
