@@ -21,11 +21,11 @@ $$Q _{\mu \nu} = \frac{1}{4} Re \bigg(\sum _{\rho_i + \rho_j \neq 0} \rho_i \fra
 
 Algorithm Updates:
 
-- I found another bug. I was applying an inverse wavelet transform rather than a forward wavelet transform when computing the A_i operators (the wavelet operators)
+- Bug discovered: An inverse wavelet transform was being applied to $g(X,Y) rather than a forward wavelet transform when computing the $\hat{A}_i$ operators (the wavelet operators)
 
-- I discovered that granularity with which we discretize the image plane has a major effect on whether or not the density operator is trace-1. This is related to the numerical integration step I had mentioned to you on Tuesday which is necessary for defining the wavelet operators in the HG basis. I've since rewritten part of the code so that the number of wavelet coefficients we wish to estimate is independent of the dimensionality image plane discretization. I will send you an image shortly that compares the numerically and analytically computed values of the wavelet operator traces as a function of the image-plane discretization.
+- Bug discovered: The granularity with which we discretize the image plane has a major effect on whether or not the density operator is trace-1. This is related to the numerical integration step performed in the evaluation of the wavelet operator equation represented in the HG basis. I've since rewritten part of the code so that the number of wavelet coefficients we wish to estimate is independent of the dimensionality image plane discretization.
 
-- I've rewritten the posterior calculation routine to leverage vectorization as much as possible without breaking due to Matlab's memory limits. I am now computing the posteriors for batches of samples in a vectorized fashion rather than 1-by-1 with a loop. This has drastically sped up the rate at which posterior samples are processed. On my local machine I can compute the posteriors for 100,000 samples of the a-vector in <1 minute. Previously this took about 5-10 minutes.
+- Implementation Update: the function for calculating the posterior was rewritten to vectorize operations as much as possible without breaking the program due to Matlab's memory limits. The array sizes get very large at certain points, so I've implemented batch computation that limits how many posterior samples we process in a vectorized fashion at a time. This has drastically sped up the rate at which posterior samples are processed. On my local machine I can compute the posteriors for 100,000 samples of $\tilde{\vec{a}}$ in <1 minute. Previously this took about 5-10 minutes.
 
 
 
