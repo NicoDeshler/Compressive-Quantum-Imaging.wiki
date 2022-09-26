@@ -9,9 +9,15 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 Theory Updates:
 
-- Wrote up derivation for wavelet operators 
-- Wrote up clarification piece on object vs image plane hilbert spaces and defintioin of the density
+- Wrote up derivation for wavelet operators represented in the Hermite-Gauss Basis. I found that
+
+$$\hat{A} _i  = \frac{1}{\sqrt{p!q!m!n!}} \sum _{p,q,m,n = 0 }^{\infty} \int _{-\infty} ^{\infty} dX \int _{-\infty} ^{\infty} dY  \bigg[ \Upsilon _{i}(X,Y) e^{-\frac{X}{4\sigma_x}}e^{-\frac{Y}{4\sigma_y}} \bigg( \frac{X}{2\sigma_x} \bigg) ^{p+m} \bigg( \frac{Y}{2\sigma_y} \bigg) ^{q+n} \bigg] \ket{\phi _{pq}}\bra{\phi _{mn}}$$ 
+
 - Wrote up derivation of the QFI matrix for the wavelet coefficients.
+
+$$Q _{\mu \nu} = \frac{1}{4} Re \bigg(\sum _{\rho_i + \rho_j \neq 0} \rho_i \frac{\bra{e_i} \hat{A} _{\mu} \ket{e_j} \bra{e_i} \hat{A} _{\nu} \ket{e_j}}{(\rho_i + \rho_j)^2} \bigg)$$
+
+- Wrote up a digression clarifying the distinction between an object-plane formulation of the density operator and an image-plane formulation. It essentially comes down to two different Hilbert Spaces. In the context of SPADE, it makes sense to formulate the density operator within the image plane Hilbert space.
 
 Algorithm Updates:
 
