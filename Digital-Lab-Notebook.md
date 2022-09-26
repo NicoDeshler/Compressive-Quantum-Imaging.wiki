@@ -9,7 +9,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 Theory Updates:
 
-- Wrote up derivation for wavelet operators $\hat{A} _i$ represented in the Hermite-Gauss Basis. The previous implementation was using an erroneous implementation wherein the exponentials had a factor of $\frac{1}{8}$ rather than $\frac{1}{4}$.
+- Wrote up derivation for wavelet operators $\hat{A} _i$ represented in the Hermite-Gauss Basis. The previous implementation was using an erroneous implementation wherein the exponentials had a factor of $\frac{1}{8}$ rather than the correct factor of $\frac{1}{4}$.
 
 $$\hat{A} _i  = \frac{1}{\sqrt{p!q!m!n!}} \sum _{p,q,m,n = 0 }^{\infty} \int _{-\infty} ^{\infty} dX \int _{-\infty} ^{\infty} dY  \bigg[ \Upsilon _{i}(X,Y) e^{-\frac{X}{4\sigma_x}}e^{-\frac{Y}{4\sigma_y}} \bigg( \frac{X}{2\sigma_x} \bigg) ^{p+m} \bigg( \frac{Y}{2\sigma_y} \bigg) ^{q+n} \bigg] \ket{\phi _{pq}}\bra{\phi _{mn}}$$ 
 
