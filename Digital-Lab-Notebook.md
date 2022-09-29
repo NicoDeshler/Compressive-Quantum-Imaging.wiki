@@ -27,7 +27,9 @@ Algorithm Updates:
 
 - Implementation Update: the function for calculating the posterior was rewritten to vectorize operations as much as possible without breaking the program due to Matlab's memory limits. The array sizes get very large at certain points, so I've implemented batch computation that limits how many posterior samples we process in a vectorized fashion at a time. This has drastically sped up the rate at which posterior samples are processed. On my local machine I can compute the posteriors for 100,000 samples of $\tilde{\vec{a}}$ in <1 minute. Previously this took about 5-10 minutes.
 
+### UPDATE: 9-29-2022
 
+MATLAB Version R2017A does not support `pagemtimes` function, so the optimized version of `PersonickWaveletEstimation_polytope.m` which I had written to work on my local machine (running MATLAB Version R2021a) do not run on the cluster. These optimizations improved the run time so much that it would be a shame to return to for-loops. Instead, I found the [`mtimesx`](https://github.com/nonkreon/mtimesx) package. The underlying execution of these array computations are in C which make the very fast. It took me some time to install this on the cluster due to access privileges. Now the repository contains mtimesx package and the algorithm makes use of it. _An in-depth discussion on setting up this supporting package should be written for the setup section of this algorithm's README.
 
 
 ## Week 9-18-2022
