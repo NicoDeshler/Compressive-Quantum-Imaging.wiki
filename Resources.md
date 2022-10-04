@@ -8,7 +8,7 @@
 imaging beyond the Rayleigh
 diffraction limit](https://www.spiedigitallibrary.org/conference-proceedings-of-spie/12016/120160K/Quantum-limited-superresolution-imaging-beyond-the-Rayleigh-diffraction-limit/10.1117/12.2616930.short) contains a nice introduction to quantum Fisher Information and its role in super-resolution imaging.
 - [Helstrom - Cramer-Rao Inequalities of Operator-Valued Measures in Quantum Mechanics]() is the paper that kicked off quantum parameter estimation as a whole under the Fisherian framework.
-- [Kit Lee - Quantum Multi-Parameter Adaptive Bayesian Estimation and Application to Super-Resolution Imaging](https://arxiv.org/abs/2202.09980) provides a detailed mathematical explanation of a quantum multi-parameter adaptive Bayesian estimation algorithm. It forms the theoretical backbone of the compressive sensing extension contained herein.
+- [Kit Lee et. al. - Quantum Multi-Parameter Adaptive Bayesian Estimation and Application to Super-Resolution Imaging](https://arxiv.org/abs/2202.09980) provides a detailed mathematical explanation of a quantum multi-parameter adaptive Bayesian estimation algorithm. It forms the theoretical backbone of the compressive sensing extension contained herein.
 
 # Resources on Compressive Sensing
 - [Ji and Carin - Bayesian Compressive Sensing](https://ieeexplore.ieee.org/document/4524050) provides an ideal derivation of the adaptive bayesian sensing scheme with sparsity priors. The authors explore a special case involving conjugate likelihoods and priors.
