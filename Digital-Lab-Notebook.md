@@ -4,6 +4,35 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 -Nico Deshler
 
+
+***
+# Week 10-25-2022
+
+- Discovered a small bug in the likelihood calculation function. We must perform an eigendecomposition
+- An interesting observation: It seems like there is a threshold number of photons per iteration wherein the parameters don't go to zero or stay stagnant from the initial estimate. It seems like the algorithm reverts to estimating the DC term only if the signal is lost in the noise. Conversely, if the number of photons is too high, then the likelihood seems to approach a delta and the algorithm also doesn't converge.
+
+
+|Decomposition Depth     |   Depth 1   |   Depth 2   |   Depth 3   |
+| ------------- | ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- | ------------- |
+| $10^2$ Photons/Adaptation  | N | N  | Content Cell  |
+| $10^3$ Photons/Adaptation  | Y | N  | Content Cell  |
+| $10^4$ Photons/Adaptation  | Y | N  | Content Cell  |
+| $10^5$ Photons/Adaptation  | Y | Content Cell  | Content Cell  |
+| $10^6$ Photons/Adaptation  | - | Content Cell  | Content Cell  |
+| $10^7$ Photons/Adaptation  | - | Content Cell  | Content Cell  |
+
+*Legend*:
+- 'Y' = sufficient SNR
+- 'N' = insufficient SNR
+- '-' = excessive SNR (for numerical stability of simulation)
+
+*Quantum Cramer Rao Bounds*
+![QCRB plot 4x4](https://user-images.githubusercontent.com/27661861/197858056-8508a1bf-d2e4-4882-acab-bcc6da516aa9.png)
+
+
+
+
 ***
 # Week 9-25-2022
 
