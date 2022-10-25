@@ -21,7 +21,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 | $10^4$ Photons/Adaptation  | Y | N  | Content Cell  |
 | $10^5$ Photons/Adaptation  | Y | Y  | Content Cell  |
 | $10^6$ Photons/Adaptation  | - | Y | Content Cell  |
-| $10^7$ Photons/Adaptation  | - | Content Cell  | Content Cell  |
+| $10^7$ Photons/Adaptation  | - | - | Content Cell  |
 
 *Legend*:
 - 'Y' = sufficient SNR
