@@ -14,6 +14,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 |Decomposition Depth     |   Depth 1   |   Depth 2   |   Depth 3   |
 | ------------- | ------------- | ------------- | ------------- |
+| # Posterior Samples/Adaptation  | $10^3$ | $10^5$  | $10^6$  |
 | ------------- | ------------- | ------------- | ------------- |
 | $10^2$ Photons/Adaptation  | N | N  | Content Cell  |
 | $10^3$ Photons/Adaptation  | Y | N  | Content Cell  |
