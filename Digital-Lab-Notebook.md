@@ -6,6 +6,15 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 
 ***
+# Week 10-31-2022
+
+I briefly want to make note of potential future projects in this field that I may want to complete during my Phd. Our group met with professor Guha's group some time ago to identify [future directions](https://docs.google.com/document/d/10tGahch38ODXqdlFhuLJJmKj60mz6Bg35qKD-1mW-AU/edit). I've also independently identified some others and configured them in an impact-time plot to determine their feasibility.
+
+
+![impact-time-plot](https://user-images.githubusercontent.com/27661861/199587371-e4d7d5b3-aef1-408a-89f1-0a16222ca8ce.png)
+![Project_list](https://user-images.githubusercontent.com/27661861/199587372-ef86642b-fe61-4f01-81f4-477bfdb7d85d.png)
+
+
 # Week 10-25-2022
 
 - Discovered a small bug in the likelihood calculation function. We must perform an eigendecomposition
