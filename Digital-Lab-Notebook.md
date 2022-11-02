@@ -12,7 +12,8 @@ I briefly want to make note of potential future projects in this field that I ma
 
 
 ![Project_list](https://user-images.githubusercontent.com/27661861/199587690-b708aa15-4107-4c4b-9bfa-14e0e84ffb85.png)
-![impact-time-plot](https://user-images.githubusercontent.com/27661861/199588019-047d395e-0560-4a90-b7f2-f6e843ce057b.png)
+![impact-time-plot](https://user-images.githubusercontent.com/27661861/199588225-36aa8314-e1a3-4303-a953-e60c3b42beef.png)
+
 
 
 # Week 10-25-2022
