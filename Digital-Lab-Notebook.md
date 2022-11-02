@@ -8,6 +8,25 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 ***
 # Week 10-31-2022
 
+### Main Updates:
+- Fit GBM prior hyper-parameters to statistics of the cifar-10 natural image dataset to use as our target image generator in the 'db1' basis.
+- Identified algorithm characterization tests and parameter scans to run on cluster. These include:
+  1. number of photons collected per Bayesian iteration
+  2. cumulative likelihood v. forced posterior
+  3. oracle initialization v. direct imaging estimate initialization
+  4. natural image samplin
+- Refactored code to make it agnostic to the multi-parameter estimation task (e.g. 2D wavelet coefficient estimation, 1D wavelet coefficient estimation, imaging, spectroscopy, etc). 
+
+*Common Items:*
+1. Measurement outcome
+2. Prior over the estimation parameters
+3. Truncated Hilbert Space representation basis (e.g. HG modes) for expressing states as numerical vectors and operators as numerical matrices.
+
+*Task-Specific Items:*
+1. The operational form of the basis-functions $ \Upsilon_i \rightarrow \hat{A_i} $ that we've chosen to sparsely represent the incoherent optical signal. Note that these inherently integrate the PSF of the imaging system.
+2. 
+
+
 I briefly want to make note of potential future projects in this field that I may want to complete during my Phd. Our group met with professor Guha's group some time ago to identify [future directions](https://docs.google.com/document/d/10tGahch38ODXqdlFhuLJJmKj60mz6Bg35qKD-1mW-AU/edit). I've also independently identified some others and configured them in an impact-time plot to determine their feasibility.
 
 
@@ -18,7 +37,7 @@ I briefly want to make note of potential future projects in this field that I ma
 
 # Week 10-25-2022
 
-- Discovered a small bug in the likelihood calculation function. We must perform an eigendecomposition
+- Discovered a small bug in the likelihood calculation function. log-likelihood was producing NaNs because I was not properly zeroing the negative probability entries that come from numerical instabilities in eigendecomposition.
 - An interesting observation: It seems like there is a threshold number of photons per iteration wherein the parameters don't go to zero or stay stagnant from the initial estimate. It seems like the algorithm reverts to estimating the DC term only if the signal is lost in the noise. Conversely, if the number of photons is too high, then the likelihood seems to approach a delta and the algorithm also doesn't converge.
 
 
