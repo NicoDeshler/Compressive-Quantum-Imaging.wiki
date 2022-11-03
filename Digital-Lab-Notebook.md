@@ -23,7 +23,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 3. Truncated Hilbert Space representation basis (e.g. HG modes) for expressing states as numerical vectors and operators as numerical matrices.
 
 **Task-Specific Items:**
-1. The operational form of the basis-functions $ \Upsilon_i \rightarrow \hat{A_i} $ that we've chosen to sparsely represent the incoherent optical signal. Note that these inherently integrate the PSF of the imaging system.
+1. The operational form of the basis-functions $\Upsilon_i \rightarrow \hat{A_i}$ that we've chosen to sparsely represent the incoherent optical signal. Note that these inherently incorporate the PSF (or more generally the impulse response) of the system optics.
 
 
 I briefly want to make note of potential future projects in this field that I may want to complete during my Phd. Our group met with professor Guha's group some time ago to identify [future directions](https://docs.google.com/document/d/10tGahch38ODXqdlFhuLJJmKj60mz6Bg35qKD-1mW-AU/edit). I've also independently identified some others and configured them in an impact-time plot to determine their feasibility.
@@ -31,6 +31,15 @@ I briefly want to make note of potential future projects in this field that I ma
 
 ![Project_list](https://user-images.githubusercontent.com/27661861/199587690-b708aa15-4107-4c4b-9bfa-14e0e84ffb85.png)
 ![impact-time-plot](https://user-images.githubusercontent.com/27661861/199588225-36aa8314-e1a3-4303-a953-e60c3b42beef.png)
+
+## Statistically-driven GBM Prior
+I generated a GBM prior for the daubechies 1 wavelet coefficients for natural images using the [cifar10 image dataset](). This dataset contains 60,000 uint8 32x32 images of random objects with backgrounds. I ran Estimation Maximization on the parameters of a GBM over the wavelet coefficients of the transformed images and determined the following prior.
+
+
+## Characterizing Algorithm Performance
+
+1. Is reconstruction fidelity object-dependent?
+   - which distributions over the 
 
 
 
