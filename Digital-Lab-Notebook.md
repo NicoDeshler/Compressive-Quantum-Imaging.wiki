@@ -14,7 +14,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
   1. number of photons collected per Bayesian iteration
   2. cumulative likelihood v. forced posterior
   3. oracle initialization v. direct imaging estimate initialization
-  4. natural image samplin
+  4. natural image GBM prior over 'db1' wavelets
 - Refactored code to make it agnostic to the multi-parameter estimation task (e.g. 2D wavelet coefficient estimation, 1D wavelet coefficient estimation, imaging, spectroscopy, etc). 
 
 **Common Items:**
