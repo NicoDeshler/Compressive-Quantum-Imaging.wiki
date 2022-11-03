@@ -17,14 +17,13 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
   4. natural image samplin
 - Refactored code to make it agnostic to the multi-parameter estimation task (e.g. 2D wavelet coefficient estimation, 1D wavelet coefficient estimation, imaging, spectroscopy, etc). 
 
-*Common Items:*
+**Common Items:**
 1. Measurement outcome
 2. Prior over the estimation parameters
 3. Truncated Hilbert Space representation basis (e.g. HG modes) for expressing states as numerical vectors and operators as numerical matrices.
 
-*Task-Specific Items:*
+**Task-Specific Items:**
 1. The operational form of the basis-functions $ \Upsilon_i \rightarrow \hat{A_i} $ that we've chosen to sparsely represent the incoherent optical signal. Note that these inherently integrate the PSF of the imaging system.
-2. 
 
 
 I briefly want to make note of potential future projects in this field that I may want to complete during my Phd. Our group met with professor Guha's group some time ago to identify [future directions](https://docs.google.com/document/d/10tGahch38ODXqdlFhuLJJmKj60mz6Bg35qKD-1mW-AU/edit). I've also independently identified some others and configured them in an impact-time plot to determine their feasibility.
