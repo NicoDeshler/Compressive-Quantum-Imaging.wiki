@@ -42,10 +42,19 @@ I generated a GBM prior for the daubechies 1 wavelet coefficients for natural im
 
 
 
-## Characterizing Algorithm Performance
+## Characterizing Algorithm Performance on 4x4 reconstructions
+1. Number of photons per bayesian adaptation needed as a function of decomposition depth
+   - 
+2. Number of posterior samples needed as a function of decomposition depth
+   - 
 
-1. Is reconstruction fidelity object-dependent?
-   - which distributions over the 
+3. Is reconstruction fidelity object-dependent?
+   - which distributions over the parameters are more recoverable?
+   - does the dynamic range of the image (or the wavelet coeffs) affect the reconstructions?
+  
+4. Measurement initialization
+   - Direct imaging parameter estimate with gaussian posterior
+   - Oracle measurement
 
 
 
