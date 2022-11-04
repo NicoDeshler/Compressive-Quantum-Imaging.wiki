@@ -10,7 +10,11 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 ## Main Updates:
 - Fit GBM prior hyper-parameters to statistics of the cifar-10 natural image dataset to use as our target image generator in the 'db1' basis.
+
+TODO
+
 - Refactored code to make it agnostic to the multi-parameter estimation task (e.g. 2D wavelet coefficient estimation, 1D wavelet coefficient estimation, imaging, spectroscopy, etc).
+- Redefine formalism to have $\tilde{\vec{a}} = [1; \vec{a}]$
 - Identified algorithm characterization tests and parameter scans to run on cluster. These include:
   1. number of photons collected per Bayesian iteration
   2. cumulative likelihood v. forced posterior
