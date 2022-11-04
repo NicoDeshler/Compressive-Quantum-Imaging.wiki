@@ -8,7 +8,7 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 ***
 # Week 10-31-2022
 
-### Main Updates:
+## Main Updates:
 - Fit GBM prior hyper-parameters to statistics of the cifar-10 natural image dataset to use as our target image generator in the 'db1' basis.
 - Identified algorithm characterization tests and parameter scans to run on cluster. These include:
   1. number of photons collected per Bayesian iteration
@@ -33,7 +33,7 @@ I briefly want to make note of potential future projects in this field that I ma
 ![impact-time-plot](https://user-images.githubusercontent.com/27661861/199588225-36aa8314-e1a3-4303-a953-e60c3b42beef.png)
 
 ## Statistically-driven GBM Prior
-I generated a GBM prior for the daubechies 1 wavelet coefficients for natural images using the [cifar10 image dataset](https://www.cs.toronto.edu/~kriz/cifar.html). This dataset contains 60,000 RGB 32x32 images with uint8 bit precision in each color channel. The images consist of target objects chosen from a set of 10 possible object classes embedded in natural backgrounds. I ran Estimation Maximization on the parameters of a multivariate GBM applied to the wavelet coefficients of the transformed images. This gave rise to the prior parameters contained [here](). Importantly, we determined the global sparsity parameter $q=$ of the dataset.
+I generated a GBM prior for the daubechies 1 wavelet coefficients for natural images using the [cifar10 image dataset](https://www.cs.toronto.edu/~kriz/cifar.html). This dataset contains 60,000 RGB 32x32 images with uint8 bit precision in each color channel. The images consist of target objects chosen from a set of 10 possible object classes embedded in natural backgrounds. I ran Estimation Maximization on the parameters of a multivariate GBM applied to the wavelet coefficients of the transformed images. This gave rise to the prior parameters contained [here](). Importantly, we determined the global sparsity parameter $q=0.1105$ of the dataset.
 
 
 
