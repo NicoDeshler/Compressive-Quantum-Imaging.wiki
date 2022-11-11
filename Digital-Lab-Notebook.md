@@ -6,6 +6,17 @@ Here I will be posting weekly progress updates summarizing new ideas, implementa
 
 
 ***
+# Week 11-11-2022
+Implementation Ideas 
+- Add a parser for whatever the input data type is
+- Make data parser disjoint from the estimation task (i.e. A_vec)
+- Make the priors a class (i.e. an object that carries data and dedicated functions)
+- The only reason you need to upsample the wavelet basis is to better get integrals for A_vec.
+  So, keep the dimensionality of the W matrix and the input signal the same, just upsample W before computing A_vec
+  How much you upsample should somehow be related to the num_HG_modes paramter. Higher upsampling is necessary for 
+  higher order HG modes
+
+
 # Week 10-31-2022
 
 ## Main Updates:
