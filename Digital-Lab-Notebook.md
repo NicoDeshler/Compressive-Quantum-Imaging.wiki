@@ -14,7 +14,8 @@ Implementation Ideas
 - The only reason you need to upsample the wavelet basis is to better get integrals for A_vec.
   So, keep the dimensionality of the W matrix and the input signal the same, just upsample W before computing A_vec
   How much you upsample should somehow be related to the num_HG_modes paramter. Higher upsampling is necessary for 
-  higher order HG modes
+  higher order HG modes.
+- Make the 
 
 
 # Week 10-31-2022
