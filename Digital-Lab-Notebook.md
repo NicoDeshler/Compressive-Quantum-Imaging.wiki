@@ -15,8 +15,10 @@ Implementation Ideas
   So, keep the dimensionality of the W matrix and the input signal the same, just upsample W before computing A_vec
   How much you upsample should somehow be related to the num_HG_modes paramter. Higher upsampling is necessary for 
   higher order HG modes.
-- Make the 
-
+- Make the posterior an object with:
+     - an MCMC sampler
+     - a prior
+     - a likelihood
 
 # Week 10-31-2022
 
